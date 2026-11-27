@@ -6,11 +6,15 @@ The plugin is a thin wrapper: every payment rule (limits, never paying twice, re
 
 ## Install
 
+From [ClawHub](https://clawhub.ai/plugins/@lamporun/openclaw-l402):
+
 ```sh
-openclaw plugins install git:github.com/lamporun/openclaw-l402@v0.1.2 --accept-capabilities
+openclaw plugins install @lamporun/openclaw-l402 --accept-capabilities
 ```
 
-OpenClaw warns that the source is outside ClawHub review: read the code first, it is short (`index.js` and `src/`). The one capability it declares is text inference, for the `l402` provider. Until the plugin is on ClawHub, the Gateway log also says it can't verify where the plugin came from; that is expected for a git install, and the plugin still loads. Requires OpenClaw 2026.11.10 or later and Node 24.
+Or straight from this repository: `openclaw plugins install git:github.com/lamporun/openclaw-l402@v0.1.2 --accept-capabilities`.
+
+The one capability the plugin declares is text inference, for the `l402` provider. The code is short (`index.js` and `src/`); ClawHub's security audit of 0.1.2 passed with no findings. Depending on how OpenClaw was installed, the Gateway log may say it can't verify where the plugin came from; the plugin still loads, and `openclaw plugins inspect l402` shows its source. Requires OpenClaw 2026.11.10 or later and Node 24.
 
 ## Set up
 
@@ -75,7 +79,7 @@ On 2026-11-27, with OpenClaw 2026.11.10 on Linux and Minibits as the wallet:
 
 | Step | Result |
 |---|---|
-| `openclaw plugins install git:github.com/lamporun/openclaw-l402` on a fresh install, wallet in OpenClaw's secret store | installed in 12 s, bridge ready inside the Gateway, wallet named in the log |
+| Install from ClawHub and from GitHub on fresh installs, wallet in OpenClaw's secret store | installed in about 15 s, bridge ready inside the Gateway, wallet named in the log |
 | `openclaw models list --provider l402` | lampo.run's 8 models, free |
 | Agent turn on DeepSeek V4 Flash | answered from an existing bundle in 2 s, receipt verified |
 | GLM 5.3 Flash and Kimi K3 with a 1-sat limit | refused, nothing paid, reason shown in the chat |
