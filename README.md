@@ -7,7 +7,7 @@ The plugin is a thin wrapper: every payment rule (limits, never paying twice, re
 ## Install
 
 ```sh
-openclaw plugins install git:github.com/lamporun/openclaw-l402@v0.1.1 --accept-capabilities
+openclaw plugins install git:github.com/lamporun/openclaw-l402@v0.1.2 --accept-capabilities
 ```
 
 OpenClaw warns that the source is outside ClawHub review: read the code first, it is short (`index.js` and `src/`). The one capability it declares is text inference, for the `l402` provider. Until the plugin is on ClawHub, the Gateway log also says it can't verify where the plugin came from; that is expected for a git install, and the plugin still loads. Requires OpenClaw 2026.11.10 or later and Node 24.

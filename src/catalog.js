@@ -3,6 +3,8 @@
 // (<origin>/pi402.json, the same file pi-402 reads). The file is free to
 // fetch, so listing models never spends sats.
 
+import { readBounded } from "l402-bridge";
+
 const MAX_BYTES = 256 * 1024;
 const WIRE_ID = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,199}$/;
 const INPUTS = new Set(["text", "image"]);
@@ -84,8 +86,10 @@ export async function fetchRateFile(sellerOrigin, fetchFn = fetch, timeoutMs = 1
 		if (!res.ok) {
 			return null;
 		}
-		const text = await res.text();
-		return text.length > MAX_BYTES ? null : JSON.parse(text);
+		// Bounded read: the plugin runs inside the Gateway, so a seller must
+		// not be able to make it buffer an unbounded body.
+		const text = await readBounded(res, MAX_BYTES);
+		return text === null ? null : JSON.parse(text);
 	} catch {
 		return null;
 	}

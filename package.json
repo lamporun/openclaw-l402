@@ -1,6 +1,6 @@
 {
 	"name": "@lamporun/openclaw-l402",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "OpenClaw plugin: models paid per bundle in sats over Lightning (L402), from any Nostr Wallet Connect wallet, within your limits.",
 	"type": "module",
 	"license": "MIT",
@@ -32,7 +32,7 @@
 		"llm"
 	],
 	"dependencies": {
-		"l402-bridge": "github:lamporun/l402-bridge#adc28acfe49a0364c7f76883c10f0787bf458b81"
+		"l402-bridge": "github:lamporun/l402-bridge#daa3ce1e85030713ad72787fb69115d9ad36d913"
 	},
 	"peerDependencies": {
 		"openclaw": ">=2026.11.10"

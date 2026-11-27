@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import http from "node:http";
 import { test } from "node:test";
+import { gzipSync } from "node:zlib";
 import { fetchRateFile, modelsFromRateFile } from "../src/catalog.js";
 
 const RATE_FILE = {
@@ -68,6 +69,48 @@ test("the rate file is fetched without following redirects", async () => {
 		assert.equal(await fetchRateFile(`${origin}/elsewhere`), null);
 		assert.equal(await fetchRateFile("http://127.0.0.1:1"), null);
 	} finally {
+		server.close();
+	}
+});
+
+test("an oversized rate file is cut off, not buffered", async () => {
+	let written = 0;
+	let closed = false;
+	const bomb = gzipSync(Buffer.alloc(16 * 1024 * 1024, 0x20));
+	const server = http.createServer((req, res) => {
+		res.on("error", () => {});
+		if (req.url === "/gzip/pi402.json") {
+			res.writeHead(200, { "content-encoding": "gzip", "content-length": String(bomb.length) });
+			res.end(bomb);
+			return;
+		}
+		if (req.url === "/slow/pi402.json") {
+			res.writeHead(200);
+			const timer = setInterval(() => res.write(" "), 20);
+			res.on("close", () => clearInterval(timer));
+			return;
+		}
+		res.writeHead(200, { "content-type": "application/json" });
+		res.on("close", () => (closed = true));
+		const chunk = Buffer.alloc(16 * 1024, 0x20);
+		const pump = () => {
+			while (!closed && written < 256 * 1024 * 1024 && res.write(chunk)) written += chunk.length;
+			if (!closed && written < 256 * 1024 * 1024) res.once("drain", pump);
+		};
+		pump();
+	});
+	await new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(undefined)));
+	const address = /** @type {import("node:net").AddressInfo} */ (server.address());
+	const origin = `http://127.0.0.1:${address.port}`;
+	try {
+		assert.equal(await fetchRateFile(origin), null);
+		await new Promise((resolve) => setTimeout(resolve, 100));
+		assert.ok(closed, "the endless body was cancelled");
+		assert.ok(written < 32 * 1024 * 1024, `the seller got to send ${written} bytes`);
+		assert.equal(await fetchRateFile(`${origin}/gzip`), null, "a compressed bomb is limited by its decompressed size");
+		assert.equal(await fetchRateFile(`${origin}/slow`, fetch, 300), null, "a trickling body hits the deadline");
+	} finally {
+		server.closeAllConnections();
 		server.close();
 	}
 });
