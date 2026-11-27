@@ -1,0 +1,90 @@
+{
+  "id": "l402",
+  "name": "L402 (pay in sats)",
+  "description": "Models paid per bundle in sats over Lightning (L402), from your Nostr Wallet Connect wallet, within your limits.",
+  "categories": [
+    "models"
+  ],
+  "activation": {
+    "onStartup": true
+  },
+  "providers": [
+    "l402"
+  ],
+  "syntheticAuthRefs": [
+    "l402"
+  ],
+  "providerRequest": {
+    "providers": {
+      "l402": {
+        "openAICompletions": {
+          "supportsStreamingUsage": true
+        }
+      }
+    }
+  },
+  "configContracts": {
+    "secretInputs": {
+      "paths": [
+        {
+          "path": "nwcUrl",
+          "expected": "string",
+          "ownerKind": "capability"
+        }
+      ]
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "nwcUrl": {
+        "type": [
+          "string",
+          "object"
+        ],
+        "title": "Wallet connection (NWC)",
+        "description": "Your wallet's Nostr Wallet Connect string. Give it as a secret reference (env var, file, OpenClaw's secret store, 1Password or Vault), not as plain text. If unset, the NWC_URL environment variable is used."
+      },
+      "seller": {
+        "type": "string",
+        "title": "Seller",
+        "description": "The L402 seller's OpenAI base URL.",
+        "default": "https://lampo.run/v1"
+      },
+      "maxSatsPerPayment": {
+        "type": "integer",
+        "minimum": 1,
+        "title": "Most sats per payment",
+        "description": "Refuse any single payment above this.",
+        "default": 1000
+      },
+      "maxSatsPerDay": {
+        "type": "integer",
+        "minimum": 1,
+        "title": "Most sats per day",
+        "description": "Refuse payments once this much was spent today.",
+        "default": 10000
+      },
+      "port": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 65535,
+        "title": "Local port",
+        "description": "Loopback port the bridge listens on inside the Gateway.",
+        "default": 8402
+      },
+      "dataDir": {
+        "type": "string",
+        "title": "Data directory",
+        "description": "Where paid tokens and the payment log live. Defaults to the OpenClaw state directory."
+      },
+      "receipts": {
+        "type": "boolean",
+        "title": "Check receipts",
+        "description": "Check the seller's signed usage receipt for every answer, when the seller signs them.",
+        "default": true
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+	"name": "@lamporun/openclaw-l402",
+	"version": "0.1.0",
+	"description": "OpenClaw plugin: models paid per bundle in sats over Lightning (L402), from any Nostr Wallet Connect wallet, within your limits.",
+	"type": "module",
+	"license": "MIT",
+	"files": [
+		"index.js",
+		"src",
+		"openclaw.plugin.json",
+		"README.md",
+		"LICENSE"
+	],
+	"engines": {
+		"node": ">=24.22.1"
+	},
+	"scripts": {
+		"test": "node --test 'test/**/*.test.js'"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/lamporun/openclaw-l402.git"
+	},
+	"keywords": [
+		"openclaw",
+		"openclaw-plugin",
+		"l402",
+		"lightning",
+		"bitcoin",
+		"nwc",
+		"llm"
+	],
+	"dependencies": {
+		"l402-bridge": "github:lamporun/l402-bridge#adc28acfe49a0364c7f76883c10f0787bf458b81"
+	},
+	"peerDependencies": {
+		"openclaw": ">=2026.11.10"
+	},
+	"peerDependenciesMeta": {
+		"openclaw": {
+			"optional": true
+		}
+	},
+	"openclaw": {
+		"extensions": [
+			"./index.js"
+		],
+		"providers": [
+			"l402"
+		],
+		"compat": {
+			"pluginApi": ">=2026.11.10",
+			"minGatewayVersion": "2026.11.10"
+		},
+		"build": {
+			"openclawVersion": "2026.11.10",
+			"pluginSdkVersion": "2026.11.10"
+		}
+	}
+}
