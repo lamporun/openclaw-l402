@@ -10,7 +10,7 @@ The plugin is a thin wrapper: every payment rule (limits, never paying twice, re
 openclaw plugins install git:github.com/lamporun/openclaw-l402@v0.1.0 --accept-capabilities
 ```
 
-OpenClaw warns that the source is outside ClawHub review: read the code first, it is short (`index.js` and `src/`). The one capability it declares is text inference, for the `l402` provider. Requires OpenClaw 2026.11.10 or later and Node 24.
+OpenClaw warns that the source is outside ClawHub review: read the code first, it is short (`index.js` and `src/`). The one capability it declares is text inference, for the `l402` provider. Until the plugin is on ClawHub, the Gateway log also says it can't verify where the plugin came from; that is expected for a git install, and the plugin still loads. Requires OpenClaw 2026.11.10 or later and Node 24.
 
 ## Set up
 
@@ -23,7 +23,7 @@ OpenClaw warns that the source is outside ClawHub review: read the code first, i
    ```
 
    An environment variable works too (`--ref-source env --ref-id NWC_URL`, with `NWC_URL` set for the Gateway), as do a file or a 1Password or Vault provider: `nwcUrl` takes any [SecretRef](https://docs.openclaw.ai/gateway/secrets). Settings shows it redacted. If `nwcUrl` is unset, the plugin reads `NWC_URL` from the Gateway's environment, like the bridge command.
-3. Pick a model:
+3. Start or restart the Gateway, give it a few seconds to read the seller's model list, and pick a model:
 
    ```sh
    openclaw models list --provider l402
@@ -75,13 +75,13 @@ On 2026-11-27, with OpenClaw 2026.11.10 on Linux and Minibits as the wallet:
 
 | Step | Result |
 |---|---|
-| Install from a local checkout, wallet as an env SecretRef | bridge ready inside the Gateway, wallet named in the log |
+| `openclaw plugins install git:github.com/lamporun/openclaw-l402` on a fresh install, wallet in OpenClaw's secret store | installed in 12 s, bridge ready inside the Gateway, wallet named in the log |
 | `openclaw models list --provider l402` | lampo.run's 8 models, free |
 | Agent turn on DeepSeek V4 Flash | answered from an existing bundle in 2 s, receipt verified |
-| GLM 5.3 Flash with a 1-sat limit | refused, nothing paid, reason shown in the chat |
+| GLM 5.3 Flash and Kimi K3 with a 1-sat limit | refused, nothing paid, reason shown in the chat |
 | Wallet secret not resolvable | bridge not started, reason shown in the chat |
 | `maxSatsPerDay` changed while running | bridge restarted with the new limit |
-| Wallet string in OpenClaw's secret store | resolved, bridge restarted with it |
+| Wallet as an env SecretRef instead | resolved; bridge restarted when the reference changed |
 
 ## Disclosure
 
