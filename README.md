@@ -12,9 +12,9 @@ From [ClawHub](https://clawhub.ai/plugins/@lamporun/openclaw-l402):
 openclaw plugins install @lamporun/openclaw-l402 --accept-capabilities
 ```
 
-Or straight from this repository: `openclaw plugins install git:github.com/lamporun/openclaw-l402@v0.1.2 --accept-capabilities`.
+Or straight from this repository: `openclaw plugins install git:github.com/lamporun/openclaw-l402@v0.1.3 --accept-capabilities`.
 
-The one capability the plugin declares is text inference, for the `l402` provider. The code is short (`index.js` and `src/`); ClawHub's security audit of 0.1.2 passed with no findings. Depending on how OpenClaw was installed, the Gateway log may say it can't verify where the plugin came from; the plugin still loads, and `openclaw plugins inspect l402` shows its source. Requires OpenClaw 2026.11.10 or later and Node 24.
+The one capability the plugin declares is text inference, for the `l402` provider. The code is short (`index.js` and `src/`); ClawHub's security audit passed with no findings. Depending on how OpenClaw was installed, the Gateway log may say it can't verify where the plugin came from; the plugin still loads, and `openclaw plugins inspect l402` shows its source. Requires OpenClaw 2026.11.10 or later and Node 24.
 
 ## Set up
 
@@ -60,7 +60,7 @@ The chat says why nothing was paid, in the bridge's words, for example:
 LLM request rejected: l402-bridge: this bundle costs 3,000 sats, above the limit of 1,000 sats per payment. To allow it, set plugins.entries.l402.config.maxSatsPerPayment to 3000 or more, or pick a cheaper model.
 ```
 
-The same goes for a missing or unresolvable wallet secret, the daily limit, and a wallet that finds no Lightning route to the seller (some small custodial wallets can't reach every seller yet). The Gateway log has the details, and `http://127.0.0.1:8402/l402/status` shows the limits, the bundles left and recent payments, without secrets.
+The same goes for a missing or unresolvable wallet secret, the daily limit, and a wallet that finds no Lightning route to the seller. Routes depend on the liquidity of the moment: Coinos failed to reach lampo.run twice and paid fine later the same day, in 21 seconds. The bridge waits up to 150 seconds for the wallet's answer and never pays twice. The Gateway log has the details, and `http://127.0.0.1:8402/l402/status` shows the limits, the bundles left and recent payments, without secrets.
 
 ## Security
 
